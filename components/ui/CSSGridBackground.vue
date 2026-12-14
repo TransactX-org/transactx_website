@@ -100,7 +100,6 @@ onMounted(() => {
   gap: 1px;
   mask: radial-gradient(ellipse at center, transparent 0%, black 20%, black 80%, transparent 100%);
   -webkit-mask: radial-gradient(ellipse at center, transparent 0%, black 20%, black 80%, transparent 100%);
-  filter: blur(0.3px);
   box-shadow:
     inset 0 0 20px 0 rgba(171, 11, 75, 0.05),
     0 0 30px 0 rgba(255, 255, 255, 0.1);
@@ -116,7 +115,6 @@ onMounted(() => {
   box-shadow:
     0 0 0 0 rgba(171, 11, 75, 0),
     inset 0 0 0 0 rgba(255, 255, 255, 0.1);
-  filter: blur(0.5px);
 }
 
 .grid-cell:hover {
@@ -126,7 +124,6 @@ onMounted(() => {
   box-shadow:
     0 0 8px 2px rgba(171, 11, 75, 0.1),
     inset 0 0 0 0 rgba(255, 255, 255, 0.2);
-  filter: blur(0px);
 }
 
 .ripple-active {
@@ -138,7 +135,6 @@ onMounted(() => {
     background: rgba(255, 255, 255, 0.03);
     transform: scale(1);
     box-shadow: 0 0 0 0 rgba(171, 11, 75, 0);
-    filter: blur(0.5px);
   }
   50% {
     background: rgba(171, 11, 75, 0.12);
@@ -146,13 +142,11 @@ onMounted(() => {
     box-shadow:
       0 0 15px 4px rgba(171, 11, 75, 0.2),
       inset 0 0 0 0 rgba(255, 255, 255, 0.3);
-    filter: blur(0px);
   }
   100% {
     background: rgba(255, 255, 255, 0.03);
     transform: scale(1);
     box-shadow: 0 0 0 0 rgba(171, 11, 75, 0);
-    filter: blur(0.5px);
   }
 }
 
@@ -161,6 +155,9 @@ onMounted(() => {
   .grid-container {
     grid-template-columns: repeat(v-bind('Math.floor(props.cols / 2)'), v-bind('`${props.cellSize}px`'));
     grid-template-rows: repeat(v-bind('Math.floor(props.rows / 2)'), v-bind('`${props.cellSize}px`'));
+    /* Cells beyond the explicit rows go into implicit rows; without this they
+       stretch to fill 100vh and render as long vertical strips. */
+    grid-auto-rows: v-bind('`${props.cellSize}px`');
   }
 }
 </style>
