@@ -150,14 +150,35 @@ onMounted(() => {
   }
 }
 
-/* Responsive adjustments */
+/*
+ * Mobile: draw the grid as a single painted background instead of hundreds of
+ * near-transparent cells inside a CSS-masked container. iOS WebKit renders
+ * that masked layer with garbage pixels in the unpainted gaps, which shows up
+ * as dark or magenta lines across the hero. Touch devices can't hover the
+ * cells anyway, so only the decorative look is kept here.
+ */
 @media (max-width: 768px) {
   .grid-container {
-    grid-template-columns: repeat(v-bind('Math.floor(props.cols / 2)'), v-bind('`${props.cellSize}px`'));
-    grid-template-rows: repeat(v-bind('Math.floor(props.rows / 2)'), v-bind('`${props.cellSize}px`'));
-    /* Cells beyond the explicit rows go into implicit rows; without this they
-       stretch to fill 100vh and render as long vertical strips. */
-    grid-auto-rows: v-bind('`${props.cellSize}px`');
+    display: none;
+  }
+
+  .css-grid-background {
+    background-color: white;
+    background-image:
+      linear-gradient(to right, rgba(0, 0, 0, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(0, 0, 0, 0.04) 1px, transparent 1px);
+    background-size: v-bind('`${props.cellSize + 1}px ${props.cellSize + 1}px`');
+    background-position: center top;
+  }
+
+  /* Same fade as the desktop mask (hidden at center and edges), done with a
+     white overlay so no mask is needed. */
+  .css-grid-background::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, white 0%, transparent 20%, transparent 80%, white 100%);
+    pointer-events: none;
   }
 }
 </style>
